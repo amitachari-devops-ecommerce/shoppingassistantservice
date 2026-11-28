@@ -3,14 +3,14 @@ agent any
 
 
 environment {
-    IMAGE_NAME = "manojkrishnappa/shoppingassistantservice:${GIT_COMMIT}"
+    IMAGE_NAME = "amitachari/shoppingassistantservice:${GIT_COMMIT}"
 }
 
 stages {
 
     stage('Git Checkout') {
         steps {
-            git url: 'https://github.com/ITkannadigaru/shoppingassistantservice.git', branch: 'main'
+            git url: 'https://github.com/amitachari-devops-ecommerce/shoppingassistantservice.git', branch: 'main'
         }
     }
 
@@ -26,7 +26,7 @@ stages {
     stage('Login to Docker Hub') {
         steps {
             withCredentials([usernamePassword(
-                credentialsId: 'docker-hub-creds',
+                credentialsId: 'docker_cred',
                 usernameVariable: 'DOCKER_USERNAME',
                 passwordVariable: 'DOCKER_PASSWORD'
             )]) {
